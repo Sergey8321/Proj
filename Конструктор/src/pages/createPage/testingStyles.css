@@ -1,0 +1,62 @@
+.setting-input-small {
+	width: 70px;
+	padding: 8px 12px;
+	font-size: 16px;
+	font-family: 'Geologica';
+	text-align: center;
+	border: 1px solid #cccccc;
+	border-radius: 4px;
+}
+
+.grade-settings-panel {
+	margin-top: 20px;
+	padding: 20px;
+	background: #ffffff;
+	border-left: 3px solid #ff8c00;
+	border-radius: 0 8px 8px 0;
+}
+
+.grade-option {
+	margin-bottom: 20px;
+	padding: 12px;
+	border-radius: 4px;
+	transition: background 0.2s;
+}
+
+.grade-option.active {
+	background-color: #f8f8f8;
+	border: 1px solid #e0e0e0;
+}
+
+.grade-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+	font-weight: 500;
+	font-size: 18px;
+	font-family: 'Geologica';
+	cursor: pointer;
+}
+
+.grade-input-row {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin: 8px 0 8px 28px;
+}
+
+.grade-input-row label {
+	min-width: 100px;
+	font-weight: 400;
+	font-size: 16px;
+}
+
+.grade-input {
+	width: 80px;
+	padding: 8px 12px;
+	font-size: 16px;
+	font-family: 'Geologica';
+	border: 1px solid #cccccc;
+	border-radius: 4px;
+}

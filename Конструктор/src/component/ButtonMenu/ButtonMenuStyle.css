@@ -1,0 +1,192 @@
+.ButtonMenuContainer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding-top: 20px;
+}
+
+.TickIconEyeStatistics {
+	margin-right: 10px;
+}
+
+.ButtonSendIcon {
+	background: rgb(242 242 242 / 100%);
+	border: none;
+	transition: background-color 0.2s ease, transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.ButtonSendIcon:hover:not(:disabled) {
+	background-color: rgb(0 71 70 / 25.6%);
+	box-shadow: 0 4px 10px rgb(0 71 70 / 35.6%);
+	transform: translateY(-2px);
+}
+
+.ButtonSendIcon:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+	filter: alpha(opacity=50);
+}
+
+.Type-Switcher {
+	display: flex;
+	margin-bottom: 20px;
+	color: rgb(0 71 70 / 100%);
+	font-weight: 500;
+	font-family: 'Geologica';
+	border-bottom: 1px solid rgb(71 0 17);
+}
+
+.Switch-button-create {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	width: 150px;
+	height: 42px;
+	text-align: center;
+	background-color: rgb(242 242 242 / 100%);
+	border-radius: 0;
+}
+
+.Switch-button-create:hover {
+	border-color: rgb(242 242 242 / 100%);
+}
+
+.Switch-button-create:where(:is(.active), [aria-pressed='true']) {
+	width: 150px;
+	border-top: 3px solid rgb(242 242 242 / 100%);
+	border-bottom: 3px solid rgb(0 71 70 / 100%);
+}
+
+.Switch-button-create:hover:not(.active) {
+	border-bottom: 2px solid rgb(0 71 70 / 100%);
+}
+
+.Switch-button-create:disabled {
+	cursor: not-allowed;
+}
+
+.buttonContainerLeft {
+	margin-left: auto;
+	font-family: 'Geologica';
+}
+
+.btnEdit {
+	color: rgb(0 0 0 / 95%);
+	font-weight: 300;
+	font-size: 0, 9375rem;
+	font-size: clamp(12px, 2vw, 16px);
+	background: rgb(242 242 242 / 100%);
+	border-color: rgb(0 71 70 / 100%);
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.btnEdit:hover {
+	background: rgb(242 242 242 / 100%);
+	border: none;
+	box-shadow: 0 4px 10px rgb(0 71 70 / 100%);
+	transform: translateY(-2px);
+}
+
+.publishButton {
+	margin-left: 10px;
+	color: rgb(255 255 255 / 95%);
+	font-weight: 300;
+	font-size: 0, 9375rem;
+	font-size: clamp(12px, 2vw, 16px);
+	background: rgb(0 71 70 / 100%);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.publishButton:hover:not(:disabled) {
+	background-color: rgb(0 71 70 / 100%);
+	box-shadow: 0 4px 10px rgb(0 71 70 / 100%);
+	transform: translateY(-2px);
+}
+
+.publishButton:disabled {
+	background-color: rgb(204 202 201 / 100%);
+	cursor: not-allowed;
+}
+
+.unpublish {
+	margin-left: 10px;
+	color: rgb(0 0 0 / 95%);
+	font-weight: 300;
+	font-size: 0, 9375rem;
+	font-size: clamp(12px, 2vw, 16px);
+	background: rgb(242 242 242 / 100%);
+	border: 1px solid rgb(0 0 0);
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.unpublish:hover:not(:disabled) {
+	background: rgb(242 242 242 / 100%);
+	border: none;
+	box-shadow: 0 4px 10px rgb(0 71 70 / 100%);
+	transform: translateY(-2px);
+}
+
+@media (width <= 767px) {
+	.ButtonMenuContainer {
+		align-items: stretch;
+		gap: 12px;
+		width: 80%;
+	}
+
+	.ButtonSendIcon {
+		align-self: center;
+		width: 20%;
+		max-width: 300px;
+		margin: 0 auto;
+	}
+
+	.publishButton .btnEdit {
+		width: 40%;
+	}
+}
+
+@media (width <= 500px) {
+	.ButtonMenuContainer {
+		align-items: stretch;
+		gap: 12px;
+		max-width: 90%;
+		padding: 0;
+	}
+
+	.buttonContainerLeft {
+		margin: 0 auto;
+	}
+}
+
+@media (width <= 400px) {
+	.ButtonMenuContainer {
+		justify-content: center;
+		align-items: stretch;
+		gap: 12px;
+		max-width: 70%;
+	}
+
+	.buttonContainerLeft {
+		display: flex;
+	}
+
+	.publishButton {
+		width: 150px;
+	}
+}

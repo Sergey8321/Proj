@@ -1,0 +1,21 @@
+/* Маленькие переключатели (кроме .question-required-toggle) */
+
+.switch:not(.question-required-toggle .switch) {
+	width: 40px !important;
+	height: 20px !important;
+}
+
+.switch:not(.question-required-toggle .switch) .slider {
+	border-radius: 20px !important;
+}
+
+.switch:not(.question-required-toggle .switch) .slider::before {
+	bottom: 3px !important;
+	left: 3px !important;
+	width: 14px !important;
+	height: 14px !important;
+}
+
+.switch:not(.question-required-toggle .switch) input:checked + .slider::before {
+	transform: translateX(20px) !important;
+}

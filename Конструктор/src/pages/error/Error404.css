@@ -1,0 +1,49 @@
+.Error-container {
+	display: flex;
+	justify-content: center;
+	text-align: center;
+}
+
+.Error-container-inner {
+	position: absolute;
+	top: 30%;
+	transform: translateY(30px);
+	opacity: 0;
+	animation: fadeInUp 0.3s 0.2s ease-out forwards;
+}
+
+.error-text {
+	margin: 20px 0;
+	font-weight: 500;
+	font-size: 16px;
+	font-family: 'Geologica';
+	font-style: medium;
+	text-align: center;
+	opacity: 0;
+	animation: fadeInUp 0.3s 0.6s ease-out forwards;
+}
+
+.error-text-inner {
+	margin-top: 10px;
+	font-weight: 300;
+	font-style: light;
+}
+
+.error-button {
+	color: white;
+	background: rgb(0 71 70 / 100%);
+	opacity: 0;
+	animation: fadeInUp 0.3s 0.7s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+	from {
+		transform: translateY(30px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}

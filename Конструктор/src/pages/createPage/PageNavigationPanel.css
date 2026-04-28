@@ -1,0 +1,133 @@
+.page-navigation-panel {
+	display: flex;
+	justify-content: flex-start;
+	width: 100%;
+	max-width: 1000px;
+	margin: 15px 0 35px; 
+	padding-left: 2px;
+}
+
+.page-list {
+	display: flex;
+	align-items: flex-start;
+	gap: 15px; 
+}
+
+.page-item-wrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Базовый квадрат страницы */
+
+.page-box {
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 34px;
+	height: 34px;
+	color: #000000;
+	font-weight: 600;
+	font-size: 16px;
+	font-family: 'Geologica', sans-serif;
+	background: white;
+	border: 1px solid #000000;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	user-select: none;
+}
+
+.page-box:hover {
+	background-color: #f9f9f9;
+}
+
+/* ВЫДЕЛЕНИЕ АКТИВНОЙ СТРАНИЦЫ
+
+.page-item-wrapper.active .page-box {
+	background-color: #ffffff;
+	outline: 2px solid #000000;
+	outline-offset: -2px;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+/* КОНТЕЙНЕР ДЕЙСТВИЙ (Снизу) */
+
+.page-mini-actions {
+	position: absolute;
+	top: 38px; 
+	z-index: 1;
+	display: flex;
+	gap: 6px;
+	transform: translateY(-5px);
+	opacity: 0;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	pointer-events: none;
+}
+
+/* Появление при наведении на обертку */
+
+.page-item-wrapper:hover .page-mini-actions {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Кнопки действий */
+
+.action-btn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 3px;
+	font-size: 14px;
+	background: white;
+	border: 1px solid #dddddd;
+	border-radius: 4px;
+	box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.action-btn:hover {
+	background: #f0f0f0;
+	border-color: #bbbbbb;
+	transform: scale(1.1);
+}
+
+.action-btn.delete:hover {
+	background: #fff0f0;
+	border-color: #ffcccc;
+}
+
+/* Кнопка + (Добавление) */
+
+.add-page-btn-small {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 34px;
+	height: 34px;
+	color: #999999;
+	font-size: 22px;
+	background: transparent;
+	border: 1px dashed #999999;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.add-page-btn-small:hover {
+	color: #004746;
+	background: #f4f8f8;
+	border-color: #004746;
+}
+
+/* Состояние при перетаскивании */
+
+.page-item-wrapper.dragging {
+	opacity: 0.3;
+}

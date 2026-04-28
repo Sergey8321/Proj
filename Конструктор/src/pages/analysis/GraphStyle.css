@@ -1,0 +1,42 @@
+.charts-list {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 100%;
+	margin-top: 20px;
+}
+
+.chart-container {
+	position: relative;
+	width: 100%;
+	padding: 16px;
+	overflow: hidden;
+	background: #f9f9f9;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.chart {
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.no-data-message {
+	margin: 20px 0;
+	padding: 20px;
+	color: #666666;
+	font-size: 16px;
+	text-align: center;
+	background: #f5f5f5;
+	border-radius: 8px;
+}
+
+@media (width <= 768px) {
+	.charts-list {
+		gap: 16px;
+	}
+
+	.chart-container {
+		padding: 12px;
+	}
+}

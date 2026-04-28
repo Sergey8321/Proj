@@ -1,0 +1,388 @@
+.list-ancet {
+	min-height: 92.6vh;
+	background: var(--bg-page);
+}
+
+.ac-page {
+	max-width: 70%;
+	margin: 0 auto;
+	padding: 60px 20px 20px;
+	font-family: 'Arial', sans-serif;
+	background: var(--bg-page);
+	opacity: 0;
+	animation: fadeInUp 0.2s 0.2s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+	from {
+		transform: translateY(30px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.ButtonCreateQuest {
+	width: 100%;
+	max-width: 200px;
+	height: 55px;
+	color: var(--white);
+	font-weight: 500;
+	font-size: 1.1rem;
+	font-family: 'Geologica';
+	background: var(--primary);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.ButtonCreateQuest:hover:not(:disabled) {
+	background-color: var(--primary);
+	box-shadow: 0 4px 10px rgb(0 71 70 / 100%);
+	transform: translateY(-2px);
+}
+
+.filter-container {
+	display: flex;
+	gap: 15px;
+}
+
+.account-filter-dropdown {
+	width: 20%;
+}
+
+.filter-container input[type='text'] {
+	width: 80%;
+}
+
+.dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.dropbtn {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	padding: 16px;
+	color: var(--black);
+	font-weight: 300;
+	font-size: clamp(13px, 2vw, 16px);
+	font-family: 'Geologica';
+	background-color: var(--white);
+	border: 1px solid #dddddd;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.dropbtn:hover {
+	color: rgb(115 115 115);
+}
+
+.ArrowDropDownFilledIcon {
+	margin-left: auto;
+}
+
+.dropdown-content {
+	position: absolute;
+	z-index: 1;
+	display: none;
+	width: 100%;
+	min-width: 160px;
+	background-color: var(--bg-page);
+	box-shadow: 0 8px 16px 0 rgb(0 0 0 / 20%);
+}
+
+.dropdown-content a {
+	display: block;
+	padding: 12px 16px;
+	color: var(--black);
+	text-decoration: none;
+}
+
+.dropdown-content a:hover {
+	color: var(--black);
+	background-color: #dddddd;
+}
+
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+
+.dropdown:hover {
+	background-color: rgb(160 160 160);
+}
+
+.StarButton {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	max-width: 65px;
+	padding: 8px;
+	background-color: var(--white);
+	border: none;
+	border-radius: 2px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.StarButton:hover {
+	background-color: var(--bg-light);
+}
+
+.underFilter-container {
+	display: flex;
+	padding-bottom: 0;
+	font-weight: 400;
+	font-size: 0.875rem;
+	font-family: 'Geologica';
+}
+
+/* Кнопка - сбросить фильтр */
+
+.throwFilter {
+	margin-left: auto;
+	color: rgb(57 51 48 / 100%);
+	background: var(--bg-page);
+	border: none;
+}
+
+.throwFilter:hover {
+	color: rgb(101 91 85);
+}
+
+/* Нет анкет */
+
+.lackOfQuestionnaires {
+	display: flex;
+	justify-content: center;
+	text-align: center;
+}
+
+.lackOfQuestionnaires-inner {
+	position: absolute;
+	top: 30%;
+	padding-top: 100px;
+}
+
+.lackOfQuestionnaires-text {
+	margin: 20px 0;
+	font-weight: 400;
+	font-size: 16px;
+	font-family: 'Geologica';
+}
+
+/* Кнопка создания анкет (если их нет) */
+
+.lackOfQuestionnaires-button {
+	color: var(--white);
+	background: var(--primary);
+}
+
+.table-container {
+	width: 100%;
+
+	/* overflow-x: auto; */
+	padding-bottom: 120px;
+	opacity: 0;
+	animation: fadeInUp 0.3s 0.3s ease-out forwards;
+}
+
+.survey-table {
+	width: 100%;
+	min-width: 300px;
+	background-color: var(--white);
+	border-collapse: collapse;
+}
+
+.survey-table thead {
+	background-color: rgb(72 143 141 / 100%);
+}
+
+.survey-table th {
+	padding: 12px 15px;
+	color: var(--white);
+	font-weight: 500;
+	font-size: 0.875rem;
+	font-family: 'Geologica';
+	border: 1px solid rgb(72 143 141 / 100%);
+}
+
+.survey-table td {
+	padding: 10px 15px;
+	text-align: center;
+	border-bottom: 1px solid rgb(240 240 239 / 100%);
+}
+
+.nameQuest {
+	min-width: 150px;
+	max-width: 400px;
+	text-align: left;
+}
+
+.nameQuest:hover {
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.title-wrapper {
+	display: block;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+.status-badge-container {
+	min-width: 130px;
+}
+
+.status-badge {
+	display: inline-block;
+	padding: 4px 8px;
+	background: var(--bg-light);
+	border-radius: 3px;
+}
+
+.status-badge-published {
+	color: green;
+}
+
+.status-badge-draft {
+	color: rgb(238 85 115);
+}
+
+.action-btn {
+	padding: 5px 10px;
+	font-size: 20px;
+	background-color: var(--white);
+	border: none;
+	cursor: pointer;
+}
+
+.dropdown-content {
+	position: absolute;
+	right: 0;
+	z-index: 1;
+	display: none;
+	min-width: 180px;
+	background-color: var(--white);
+	border-radius: 4px;
+	box-shadow: 0 8px 16px 0 rgb(0 0 0 / 20%);
+}
+
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+
+.menu-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 16px;
+	font-size: 14px;
+	text-align: left;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+.menu-item:hover {
+	background-color: var(--bg-light);
+}
+
+.context-icon {
+	width: 16px;
+	height: 16px;
+}
+
+@media (width <= 768px) {
+	.ac-page {
+		max-width: 95%;
+		padding: 40px 15px 15px;
+	}
+
+	.survey-table {
+		display: block;
+		min-width: auto;
+	}
+
+	.survey-table thead {
+		display: none;
+	}
+
+	.survey-table tbody {
+		display: block;
+	}
+
+	.survey-table tr {
+		display: block;
+		margin-bottom: 15px;
+		padding: 10px;
+		background: var(--white);
+		border: 1px solid #dddddd;
+		border-radius: 5px;
+	}
+
+	.survey-table td {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 10px;
+		text-align: right;
+		border: none;
+		border-bottom: 1px solid #eeeeee;
+	}
+
+	.survey-table td::before {
+		margin-right: auto;
+		padding-right: 10px;
+		color: rgb(72 143 141 / 100%);
+		font-weight: bold;
+		text-align: left;
+		content: attr(data-label);
+	}
+
+	.survey-table td:last-child {
+		justify-content: flex-end;
+		border-bottom: none;
+	}
+
+	.status-badge-container {
+		min-width: auto;
+	}
+
+	.ButtonCreateQuest {
+		max-width: 100%;
+	}
+
+	.dropdown {
+		width: 100%;
+	}
+}
+
+@media (width <= 480px) {
+	.ac-page {
+		max-width: 100%;
+		padding: 30px 10px 10px;
+	}
+
+	.survey-table td {
+		font-size: 17px;
+	}
+
+	.survey-table td::before {
+		font-size: 13px;
+	}
+
+	.menu-item {
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+}

@@ -1,0 +1,894 @@
+/* ~~~~~~ 1. Анимации ~~~~~~ */
+
+@keyframes fadeInPage {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes fadeInError {
+	from {
+		transform: translateY(-5px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes fadeInBlock {
+	from {
+		transform: translateY(15px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+/* ~~~~~~ 2. Основные контейнеры ~~~~~~ */
+
+.ans-page-vh {
+	min-height: 73.3vh;
+}
+
+.ans-page {
+	width: 822px;
+	max-width: 60%;
+	margin: 60px auto 100px;
+	padding: 20px;
+	font-family: 'Arial', sans-serif;
+	background-color: #ffffff;
+	border-radius: 10px;
+	opacity: 0;
+	animation: fadeInPage 0.5s ease-out forwards;
+}
+
+.borderAnswers {
+	border: 1px solid rgb(204 202 201 / 100%);
+	border-radius: 10px;
+}
+
+/* ~~~~~~ 3. Сообщения об ошибках ~~~~~~ */
+
+.error-message-answers {
+	margin-bottom: 30px;
+	padding: 15px;
+	color: #d9534f;
+	font-size: 30px;
+	white-space: normal;
+	text-align: center;
+	word-wrap: break-word;
+	word-break: break-word;
+	background-color: #f2dede;
+	border: 1px solid #ebccd1;
+	border-radius: 8px;
+	animation: fadeInBlock 0.4s ease-out forwards;
+}
+
+.api-error-top {
+	margin-top: -10px;
+	margin-bottom: 20px;
+	padding: 10px;
+	font-size: 20px;
+}
+
+/* ~~~~~~ 4. Заголовок анкеты ~~~~~~ */
+
+.answers-title {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 40px;
+	font-weight: 500;
+	font-size: 24px;
+	font-family: 'Geologica';
+	font-style: medium;
+	text-align: center;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.answers-title:hover {
+	box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+	transform: scale(1.02);
+}
+
+.ans-title {
+	display: block;
+	margin-bottom: 10px;
+}
+
+/* ~~~~~~ Метка обязательности вопроса ~~~~~~ */
+
+.question-title-row {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	margin-bottom: 15px;
+	white-space: normal;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+.question-title-text {
+	flex: 1;
+}
+
+.required-star {
+	flex-shrink: 0;
+	color: #e53935;
+	font-weight: 700;
+	font-size: 1.2em;
+	line-height: 1;
+}
+
+.optional-text {
+	flex-shrink: 0;
+	color: #999999;
+	font-weight: 400;
+	font-size: 0.75em;
+	font-style: italic;
+}
+
+/* ~~~~~~ Пояснения к вопросу (страница ответов) ~~~~~~ */
+
+.answers-explanations {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	margin-bottom: 12px;
+}
+
+.answers-explanation-item {
+	padding: 4px 0;
+	color: #666666;
+	font-size: 14px;
+	line-height: 1.5;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+/* ~~~~~~ 5. Стили для вопросов (из QuestionsList) ~~~~~~ */
+
+.otv-title,
+.rad-title,
+.checkbox-title,
+.slider-title,
+.select-title {
+	margin-bottom: 10px;
+	padding: 20px;
+	font-weight: 500;
+	font-size: 18px;
+	font-family: 'Geologica';
+	font-style: medium;
+	background: #ffffff;
+	border-radius: 10px;
+	transform: translateY(15px);
+	opacity: 0;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	animation: fadeInBlock 0.4s ease-out forwards;
+}
+
+.otv-title:hover,
+.rad-title:hover,
+.checkbox-title:hover,
+.slider-title:hover,
+.select-title:hover {
+	box-shadow: 0 4px 15px rgb(0 0 0 / 8%);
+	transform: scale(1.01) translateY(0);
+}
+
+/* Задержка анимации для вопросов */
+
+.question-type-1,
+.question-type-2,
+.question-type-3,
+.question-type-4,
+.question-type-5,
+.question-type-6 {
+	animation-delay: 0.1s;
+}
+
+.ans-page > div:nth-of-type(2) > div {
+	animation-delay: 0.15s;
+}
+
+.ans-page > div:nth-of-type(3) > div {
+	animation-delay: 0.2s;
+}
+
+.ans-page > div:nth-of-type(4) > div {
+	animation-delay: 0.25s;
+}
+
+.ans-page > div:nth-of-type(5) > div {
+	animation-delay: 0.3s;
+}
+
+.ans-page > div:nth-of-type(6) > div {
+	animation-delay: 0.35s;
+}
+
+/* ~~~~~~ 6. Стили для конкретных типов вопросов ~~~~~~ */
+
+/* Открытый вопрос */
+
+.otv-title {
+	height: auto;
+	padding-bottom: 30px;
+}
+
+.otv-title span {
+	display: block;
+	margin-bottom: 15px;
+	white-space: normal;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+.otv-title input {
+	width: 100%;
+	height: 46px;
+	padding: 0;
+	font-size: 16px;
+	background-color: transparent;
+	border: 1px solid rgb(204 202 201 / 100%);
+	outline: none;
+	transition: border-bottom-color 0.3s ease;
+}
+
+.otv-title input:focus {
+	border-bottom: 1px solid rgb(0 71 70 / 100%);
+}
+
+/* Закрытый / радио */
+
+.rad-title {
+	padding-bottom: 20px;
+}
+
+.rad-title > span,
+.rad-title label {
+	display: block;
+	margin-bottom: 15px;
+	white-space: normal;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+.rad-title label {
+	display: flex;
+	align-items: center;
+	margin-bottom: 10px;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+
+.rad-title label:hover {
+	color: rgb(22 123 121);
+}
+
+.rad-title input[type='radio'] {
+	position: relative;
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	margin-right: 10px;
+	background-color: white;
+	border: 1px solid #999999;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	appearance: none;
+}
+
+.rad-title input[type='radio']:checked {
+	background-color: white;
+	border: 2px solid rgb(0 71 70 / 100%);
+}
+
+.rad-title input[type='radio']:checked::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 10px;
+	height: 10px;
+	background-color: rgb(0 71 70 / 100%);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	transition: transform 0.3s ease;
+	content: '';
+}
+
+.rad-title input[type='radio']:not(:checked)::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 10px;
+	height: 10px;
+	background-color: white;
+	border-radius: 50%;
+	transform: translate(-50%, -50%) scale(0);
+	transition: transform 0.3s ease;
+	content: '';
+}
+
+.rad-title input[type='radio']:hover {
+	border-color: rgb(0 71 70 / 100%);
+	transform: scale(1.1);
+}
+
+/* Множественный выбор / чекбоксы */
+
+.checkbox-title {
+	padding-bottom: 20px;
+}
+
+.custom-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+
+.custom-checkbox:hover span {
+	color: rgb(0 71 70 / 100%);
+}
+
+.custom-checkbox input {
+	position: relative;
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	background-color: white;
+	border: 1px solid #000000;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease,
+		transform 0.2s ease;
+	appearance: none;
+}
+
+.custom-checkbox input:checked {
+	background-color: rgb(0 71 70 / 100%);
+	border-color: rgb(0 71 70 / 100%);
+}
+
+.custom-checkbox input:checked::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	color: white;
+	font-size: 14px;
+	line-height: 1;
+	transform: translate(-50%, -50%);
+	content: '✔';
+}
+
+.custom-checkbox input:hover {
+	border-color: rgb(0 71 70 / 100%);
+	transform: scale(1.1);
+}
+
+.custom-checkbox span {
+	white-space: normal;
+	word-wrap: break-word;
+	word-break: break-word;
+}
+
+/* Шкала */
+
+.slider-title {
+	padding-bottom: 20px;
+}
+
+.scale-title p {
+	margin-bottom: 15px;
+	color: #000000;
+	font-size: 1rem;
+	white-space: normal;
+	text-align: center;
+	word-wrap: break-word;
+	word-break: break-word;
+	overflow-wrap: break-word;
+}
+
+.scale-endpoints {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	margin: 8px 0;
+	color: #666666;
+	font-size: 14px;
+}
+
+.scale-endpoint-left,
+.scale-endpoint-right {
+	flex: 1;
+	color: #555555;
+}
+
+.scale-endpoint-left {
+	text-align: left;
+}
+
+.scale-endpoint-right {
+	text-align: right;
+}
+
+.scale-grid {
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+	color: black;
+}
+
+.scale-grid-title {
+	margin-bottom: 20px;
+}
+
+.scale-button {
+	display: flex;
+	justify-content: center;
+	width: 50px;
+	height: 42px;
+	background-color: white;
+	border: 2px solid #cccccc;
+	border-color: rgb(0 71 70 / 100%);
+	outline: none;
+	cursor: pointer;
+	transition: all 0.1s ease;
+}
+
+.scale-button:hover {
+	background-color: #f0f8ff;
+	border-color: rgb(0 71 70 / 100%);
+}
+
+.scale-button.active {
+	color: black;
+	background-color: rgb(0 71 70 / 18.9%);
+	border-color: rgb(0 71 70 / 100%);
+}
+
+.scale-button:disabled {
+	background-color: #f5f5f5;
+	cursor: default;
+	opacity: 0.7;
+}
+
+.slider-current-value {
+	display: block;
+	margin-top: 8px;
+	color: #555555;
+	font-weight: bold;
+	font-size: 14px;
+	text-align: center;
+}
+
+/* Выпадающий список */
+
+.select-title {
+	padding-bottom: 20px;
+}
+
+.dropdown-select {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 40px 10px 12px;
+	color: #333333;
+	font-size: 18px;
+	line-height: 1.4;
+	background-color: #ffffff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23555'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 16px 16px;
+	border: 1px solid #cccccc;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+	appearance: none;
+	appearance: none;
+	appearance: none;
+}
+
+.dropdown-select:hover {
+	border-color: #ff8800;
+}
+
+.dropdown-select:focus {
+	border-color: #ff8800;
+	outline: none;
+	box-shadow: 0 0 0 2px rgb(252 163 19 / 25%);
+}
+
+.select-title.error .dropdown-select {
+	border-color: #dc3545;
+}
+
+.select-title.error .dropdown-select:focus {
+	box-shadow: 0 0 0 2px rgb(220 53 69 / 25%);
+}
+
+/* Выпадающий список в режиме предпросмотра (readOnly) */
+
+.dropdown-select-readonly {
+	background-color: #f9f9f9;
+	cursor: default;
+	opacity: 0.85;
+}
+
+/* Множественная шкала */
+
+.multiple-scale-block {
+	padding-bottom: 20px;
+}
+
+.sub-scale-block {
+	margin-bottom: 15px;
+	padding: 15px;
+	background: #f9f9f9;
+	border-radius: 8px;
+}
+
+.sub-scale-block:last-child {
+	margin-bottom: 0;
+}
+
+.sub-scale-block.error {
+	border: 1px solid #dc3545;
+}
+
+.sub-scale-title {
+	margin-bottom: 10px;
+	color: #333333;
+	font-weight: 500;
+	font-size: 16px;
+	font-family: 'Geologica';
+	font-style: medium;
+}
+
+.sub-scale-block .scale-endpoints {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	margin: 8px 0;
+	color: #666666;
+	font-size: 13px;
+}
+
+.sub-scale-block .scale-endpoint-left,
+.sub-scale-block .scale-endpoint-right {
+	flex: 1;
+	color: #555555;
+}
+
+.sub-scale-block .scale-endpoint-left {
+	text-align: left;
+}
+
+.sub-scale-block .scale-endpoint-right {
+	text-align: right;
+}
+
+.sub-scale-block .scale-grid {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	color: black;
+}
+
+.sub-scale-block .scale-button {
+	display: flex;
+	justify-content: center;
+	width: 45px;
+	height: 40px;
+	font-size: 14px;
+	background-color: white;
+	border: 2px solid #cccccc;
+	border-color: rgb(0 71 70 / 100%);
+	outline: none;
+	cursor: pointer;
+	transition: all 0.1s ease;
+}
+
+.sub-scale-block .scale-button:hover {
+	background-color: #f0f8ff;
+	border-color: rgb(0 71 70 / 100%);
+}
+
+.sub-scale-block .scale-button.active {
+	color: black;
+	background-color: rgb(0 71 70 / 18.9%);
+	border-color: rgb(0 71 70 / 100%);
+}
+
+.sub-scale-block .scale-button:disabled {
+	background-color: #f5f5f5;
+	cursor: default;
+	opacity: 0.7;
+}
+
+/* ~~~~~~ 7. Кнопка отправки ~~~~~~ */
+
+.ButtonSaveContainerAnswers {
+	margin-top: 40px;
+	text-align: right;
+	opacity: 0;
+	animation: fadeInPage 0.5s 0.5s ease-out forwards;
+}
+
+.ButtonSaveAnswers {
+	width: 100%;
+	max-width: 135px;
+	height: 56px;
+	color: white;
+	font-weight: 300;
+	font-size: 0.9375rem;
+	font-family: 'Geologica';
+	font-style: medium;
+	background-color: rgb(0 71 70 / 100%);
+	border: none;
+	border-radius: 3px;
+	box-shadow: 0 2px 5px rgb(0 0 0 / 10%);
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.2s ease,
+		box-shadow 0.3s ease;
+}
+
+.ButtonSaveAnswers:hover {
+	background-color: rgb(0 71 70 / 89.7%);
+	box-shadow: 0 4px 10px rgb(0 0 0 / 15%);
+	transform: translateY(-2px);
+}
+
+.ButtonSaveAnswers:active {
+	background-color: #cc7000;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+	transform: translateY(0);
+}
+
+.ButtonSaveAnswers:disabled {
+	background-color: #cccccc;
+	box-shadow: none;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* ~~~~~~ 8. Загрузка и резервные сообщения ~~~~~~ */
+
+.loading-indicator {
+	margin: 40px 0;
+	color: #555555;
+	font-size: 18px;
+	text-align: center;
+}
+
+.no-questions-message {
+	margin: 40px 0;
+	color: #777777;
+	font-size: 18px;
+	font-style: italic;
+	text-align: center;
+}
+
+/* ~~~~~~ 9. Медиа-запросы ~~~~~~ */
+
+@media (width <= 1024px) {
+	.ans-page {
+		max-width: 80%;
+	}
+
+	.otv-title,
+	.rad-title,
+	.checkbox-title,
+	.slider-title,
+	.select-title {
+		font-size: 24px;
+	}
+
+	.rad-title label,
+	.custom-checkbox {
+		font-size: 20px;
+	}
+
+	.dropdown-select {
+		padding: 9px 35px 9px 11px;
+		font-size: 17px;
+		background-position: right 11px center;
+		background-size: 15px 15px;
+	}
+
+	.scale-button {
+		flex-basis: 15%;
+	}
+}
+
+@media (width <= 768px) {
+	.ans-page-vh {
+		min-height: 75.4vh;
+	}
+
+	.ans-page {
+		max-width: 90%;
+		padding: 15px;
+	}
+
+	.answers-title {
+		margin-bottom: 40px;
+		padding: 15px;
+		padding-bottom: 30px;
+	}
+
+	.ans-title {
+		font-size: 32px;
+		line-height: 1.3;
+	}
+
+	.otv-title,
+	.rad-title,
+	.checkbox-title,
+	.slider-title,
+	.select-title {
+		margin-bottom: 30px;
+		padding: 15px;
+		font-size: 20px;
+	}
+
+	.rad-title label,
+	.custom-checkbox {
+		font-size: 18px;
+	}
+
+	.rad-title input[type='radio'] {
+		width: 22px;
+		height: 22px;
+	}
+
+	.custom-checkbox input {
+		width: 16px;
+		height: 16px;
+	}
+
+	.otv-title input {
+		font-size: 15px;
+	}
+
+	.dropdown-select {
+		padding: 8px 30px 8px 10px;
+		font-size: 16px;
+		background-position: right 10px center;
+		background-size: 14px 14px;
+	}
+
+	.error-message-answers {
+		font-size: 20px;
+	}
+
+	.ButtonSaveAnswers {
+		padding: 10px 20px;
+		font-size: 16px;
+	}
+}
+
+@media (width <= 480px) {
+	.ans-page-vh {
+		min-height: 76.9vh;
+	}
+
+	.ans-page {
+		max-width: 95%;
+		padding: 10px;
+	}
+
+	.answers-title {
+		margin-bottom: 30px;
+		padding-bottom: 25px;
+	}
+
+	.ans-title {
+		font-size: 28px;
+	}
+
+	.otv-title,
+	.rad-title,
+	.checkbox-title,
+	.slider-title,
+	.select-title {
+		margin-bottom: 25px;
+		padding: 12px;
+		font-size: 18px;
+	}
+
+	.rad-title label,
+	.custom-checkbox {
+		gap: 5px;
+		font-size: 16px;
+	}
+
+	.rad-title input[type='radio'] {
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+	}
+
+	.custom-checkbox input {
+		width: 15px;
+		height: 15px;
+	}
+
+	.dropdown-select {
+		padding: 7px 28px 7px 9px;
+		font-size: 15px;
+		background-position: right 9px center;
+		background-size: 13px 13px;
+	}
+
+	.error-message-answers {
+		padding: 10px;
+		font-size: 18px;
+	}
+
+	.ButtonSaveContainerAnswers {
+		margin-top: 30px;
+	}
+
+	.ButtonSaveAnswers {
+		width: 80%;
+		padding: 12px 15px;
+	}
+
+	.scale-endpoint-left,
+	.scale-endpoint-right {
+		font-size: 12px;
+	}
+
+	.api-error-top {
+		font-size: 16px;
+	}
+}
+
+.error-popup {
+	position: absolute;
+	z-index: 150;
+	width: 100%;
+	max-width: 800px;
+	padding: 10px 15px;
+	color: rgb(0 0 0);
+	font-weight: 500;
+	font-size: 20px;
+	white-space: nowrap;
+	background: rgb(253 237 237 / 100%);
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+	animation: fadeInOut 2s ease-in-out forwards;
+	pointer-events: none;
+}
+
+.popup-container {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ErrorOutlineIcon {
+	width: 20px;
+	height: 20px;
+}

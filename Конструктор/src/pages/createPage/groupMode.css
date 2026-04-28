@@ -1,0 +1,133 @@
+/* Групповой режим */
+
+.group-mode-container {
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	gap: 24px;
+	width: 100%;
+	height: 100%;
+}
+
+.group-left-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.group-right-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px;
+	background: white;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.group-search-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 14px;
+	font-size: 16px;
+	font-family: 'Geologica';
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	transition: all 0.2s;
+}
+
+.group-search-input:focus {
+	border-color: #005e5e;
+	outline: none;
+	box-shadow: 0 0 0 3px rgb(0 94 94 / 10%);
+}
+
+.group-table-section {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.group-table-title {
+	margin-left: 2px;
+	color: #344054;
+	font-weight: 500;
+	font-size: 18px;
+	font-family: 'Geologica';
+}
+
+.group-table {
+	overflow: hidden;
+	background: white;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+}
+
+.group-table-header {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	background: linear-gradient(to bottom, #f9fafb, #f2f4f7);
+	border-bottom: 1px solid #d0d5dd;
+}
+
+.group-table-cell {
+	padding: 10px 14px;
+	color: #344054;
+	font-weight: 500;
+	font-size: 16px;
+	font-family: 'Geologica';
+}
+
+.group-panel-title {
+	margin-bottom: 6px;
+	color: #1d2939;
+	font-weight: 600;
+	font-size: 22px;
+	font-family: 'Geologica';
+}
+
+/* Древовидная структура */
+
+.group-tree {
+	margin-top: 8px;
+	font-family: 'Geologica';
+}
+
+.tree-item {
+	cursor: pointer;
+}
+
+.tree-item.nested {
+	margin-top: 4px;
+	margin-left: 22px;
+}
+
+.tree-toggle {
+	display: inline-block;
+	width: 16px;
+	margin-right: 4px;
+	color: #667085;
+	font-size: 12px;
+}
+
+.tree-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	color: #344054;
+	font-size: 16px;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.tree-label:hover {
+	background-color: #f2f4f7;
+}
+
+.tree-label input[type='checkbox'] {
+	width: 18px;
+	height: 18px;
+	accent-color: #005e5e;
+	cursor: pointer;
+}

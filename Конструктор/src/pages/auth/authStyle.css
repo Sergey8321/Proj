@@ -1,0 +1,261 @@
+.Title-screen {
+	display: flex;
+	justify-content: center;
+	background: var(--white);
+}
+
+.Title-box {
+	max-width: 430px;
+	min-height: 504px;
+	max-height: 504px;
+	margin-top: 25vh;
+	transform: translateY(20px);
+	opacity: 0;
+	animation: fadeInUp 0.3s 0.3s ease-out forwards;
+}
+
+.Title-Name {
+	margin-bottom: 60px;
+	color: rgb(57 51 48 / 100%);
+	font-weight: 500;
+	font-size: clamp(24px, 5vw, 40px);
+	font-family: 'Geologica';
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: center;
+}
+
+.Login-Type-Switcher {
+	display: flex;
+	width: 100%;
+	margin-bottom: 20px;
+	color: rgb(0 71 70 / 100%);
+	font-weight: 500;
+	font-family: 'Geologica';
+	border-bottom: 1px solid rgb(71 24 0);
+}
+
+.Switch-button {
+	flex: 1;
+	width: 406px;
+	height: 42px;
+	font-size: clamp(13px, 2vw, 16px);
+	background-color: var(--white);
+	border-radius: 0;
+}
+
+.Switch-button:where(:is(.active), [aria-pressed='true']) {
+	border-top: 3px solid rgb(255 255 255);
+	border-bottom: 3px solid rgb(0 71 70 / 100%);
+}
+
+.Switch-button:hover:not(.active) {
+	border-bottom: 0 solid rgb(71 13 0);
+}
+
+input[type='email'],
+input[type='text'],
+input[type='password'] {
+	width: 95%;
+	margin: 10px 0;
+	padding: 10px;
+	font-size: 16px;
+	font-family: 'Geologica';
+	border: 1px solid #cccccc;
+	border-radius: 4px;
+}
+
+input[type='password'] {
+	margin-bottom: 15px;
+}
+
+.auth-button {
+	width: 100%;
+	height: 50px;
+	margin-top: 30px;
+	color: var(--white);
+	background: var(--primary);
+	border-radius: 0;
+}
+
+.auth-button:hover {
+	background: #00302f;
+}
+
+.reset-password {
+	margin-top: 20px;
+	color: rgb(240 73 35 / 60%);
+	font-weight: 300;
+	font-size: 16px;
+	font-family: 'Geologica';
+	text-align: center;
+	background-color: var(--white);
+}
+
+.reset-password:hover {
+	color: rgb(168 52 25 / 60%);
+}
+
+.QR-form {
+	display: flex;
+}
+
+.QR-auth {
+	width: 156px;
+	height: 156px;
+}
+
+.QR-text {
+	margin: 20px;
+	font-size: clamp(14px, 2vw, 16px);
+	text-align: left;
+}
+
+.email-massage {
+	margin-bottom: 20px;
+	color: rgb(57 51 48 / 100%);
+	font-weight: 300;
+	font-size: 16px;
+	font-family: 'Geologica';
+	text-align: center;
+}
+
+.reset-massage {
+	padding: 5px 0 20px;
+	font-weight: 300;
+	font-size: 12px;
+	font-family: 'Geologica';
+	text-align: center;
+}
+
+.prompting-resetPassword {
+	padding: 20px 0 0 20px;
+}
+
+.infoMarkup-text {
+	display: flex;
+	margin-top: 40px;
+	font-weight: 500;
+	font-size: 14px;
+	font-family: 'Geologica';
+}
+
+.infoMarkup {
+	width: 22px;
+	height: 22px;
+	padding-right: 5px;
+}
+
+.textMarkup-info {
+	margin-top: 3px;
+	margin-left: 10px;
+	font-weight: 300;
+	font-size: 12px;
+	font-family: 'Geologica';
+}
+
+.error-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	max-width: 500px;
+	margin: 20px auto;
+	margin-top: 20px;
+	padding: 16px 24px;
+	color: white;
+	font-weight: 500;
+	font-size: 18px;
+	text-align: center;
+	background-color: #d32f2f;
+	border: 1px solid rgb(255 255 255 / 20%);
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgb(211 47 47 / 20%);
+	animation: slideDown 0.3s ease-out forwards;
+}
+
+.error-message {
+	margin: 0;
+	color: white;
+	font-size: 18px;
+}
+
+@keyframes slideDown {
+	from {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.error-container.fade-out {
+	animation: fadeOut 0.3s ease-in forwards;
+}
+
+@keyframes fadeOut {
+	to {
+		height: 0;
+		margin-top: 0;
+		margin-bottom: 0;
+		padding: 0;
+		overflow: hidden;
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+}
+
+@media (width <= 500px) {
+	.Login-Type-Switcher {
+		width: 90%;
+		margin-left: 18px;
+	}
+
+	.mediaInput {
+		width: 90%;
+		margin-left: 18px;
+	}
+
+	.QR-text {
+		margin: 20px;
+		text-align: left;
+	}
+
+	.auth-button {
+		display: grid;
+		place-items: center;
+	}
+
+	.prompting-resetPassword {
+		padding: 0;
+	}
+
+	.newPasswordInput {
+		display: grid;
+		place-items: center;
+	}
+
+	.infoMarkup-text {
+		margin-top: 20px;
+	}
+}
+
+@media (width <= 400px) {
+	.Login-Type-Switcher {
+		width: 80%;
+		margin-left: 50px;
+	}
+
+	.mediaInput {
+		width: 80%;
+		margin-left: 18px;
+	}
+
+	.formInput {
+		display: grid;
+		place-items: center;
+	}
+}
